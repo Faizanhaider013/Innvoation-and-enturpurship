@@ -1,0 +1,72 @@
+/* Tailwind layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------
+   Global base styles
+---------------------------------------------------------------- */
+@layer base {
+  :root {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-[#F8FAFC] text-[#1E293B] antialiased;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Reusable component classes built on the design system
+---------------------------------------------------------------- */
+@layer components {
+  /* Standard white card */
+  .cf-card {
+    @apply bg-white rounded-xl border border-gray-200 p-5 shadow-sm;
+  }
+
+  /* Text input / select / textarea */
+  .cf-input {
+    @apply w-full border border-gray-200 rounded-lg px-3 py-2 text-sm
+           text-[#1E293B] placeholder:text-[#94A3B8]
+           focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500
+           transition;
+  }
+
+  /* Buttons */
+  .cf-btn-primary {
+    @apply bg-[#1B3A6B] text-white rounded-lg px-4 py-2 text-sm font-medium
+           hover:bg-[#16315a] active:scale-[0.98] transition disabled:opacity-50;
+  }
+  .cf-btn-accent {
+    @apply bg-[#0D9488] text-white rounded-lg px-4 py-2 text-sm font-medium
+           hover:bg-[#0b7d72] active:scale-[0.98] transition disabled:opacity-50;
+  }
+  .cf-btn-outline {
+    @apply border border-gray-200 rounded-lg px-4 py-2 text-sm font-medium
+           text-[#1E293B] bg-white hover:bg-gray-50 active:scale-[0.98] transition;
+  }
+
+  /* Small uppercase field label */
+  .cf-label {
+    @apply block text-xs font-medium uppercase tracking-wide text-[#64748B] mb-1.5;
+  }
+
+  /* Badge base */
+  .cf-badge {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium;
+  }
+}
+
+/* Thin custom scrollbar for scrollable lists */
+.cf-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.cf-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.cf-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
